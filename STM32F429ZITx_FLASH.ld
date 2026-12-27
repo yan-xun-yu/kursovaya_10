@@ -1,6 +1,3 @@
-/* STM32F429ZITx_FLASH.ld — STM32F429ZI 链接脚本
- * Flash 2MB @0x08000000, SRAM 192KB @0x20000000 */
-
 ENTRY(Reset_Handler)
 
 MEMORY
@@ -9,7 +6,7 @@ MEMORY
   RAM   (xrw) : ORIGIN = 0x20000000, LENGTH = 192K
 }
 
-_estack = ORIGIN(RAM) + LENGTH(RAM);   /* 栈顶 = RAM 末尾 */
+_estack = ORIGIN(RAM) + LENGTH(RAM);
 
 SECTIONS
 {

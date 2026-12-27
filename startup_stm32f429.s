@@ -1,7 +1,3 @@
-/**
- * startup_stm32f429.s — STM32F429ZI 最小启动文件
- * 复位后初始化 .data / .bss，然后跳转到 main()
- */
   .syntax unified
   .cpu cortex-m4
   .fpu softvfp
@@ -10,40 +6,33 @@
   .global  g_pfnVectors
   .global  Default_Handler
 
-/*-------------------------------------------------------------------------*/
-/* 中断向量表（前 16 个系统向量，足够本闪烁程序使用）                      */
-/*-------------------------------------------------------------------------*/
   .section  .isr_vector,"a",%progbits
   .type  g_pfnVectors, %object
 g_pfnVectors:
-  .word  _estack                   /* 0  初始栈指针 */
-  .word  Reset_Handler             /* 1  复位 */
-  .word  NMI_Handler               /* 2  NMI */
-  .word  HardFault_Handler         /* 3  HardFault */
-  .word  MemManage_Handler         /* 4  MemManage */
-  .word  BusFault_Handler          /* 5  BusFault */
-  .word  UsageFault_Handler        /* 6  UsageFault */
-  .word  0                         /* 7  保留 */
-  .word  0                         /* 8  保留 */
-  .word  0                         /* 9  保留 */
-  .word  0                         /* 10 保留 */
-  .word  SVC_Handler               /* 11 SVCall */
-  .word  DebugMon_Handler          /* 12 DebugMon */
-  .word  0                         /* 13 保留 */
-  .word  PendSV_Handler            /* 14 PendSV */
-  .word  SysTick_Handler           /* 15 SysTick */
+  .word  _estack
+  .word  Reset_Handler
+  .word  NMI_Handler
+  .word  HardFault_Handler
+  .word  MemManage_Handler
+  .word  BusFault_Handler
+  .word  UsageFault_Handler
+  .word  0
+  .word  0
+  .word  0
+  .word  0
+  .word  SVC_Handler
+  .word  DebugMon_Handler
+  .word  0
+  .word  PendSV_Handler
+  .word  SysTick_Handler
   .size  g_pfnVectors, .-g_pfnVectors
 
-/*-------------------------------------------------------------------------*/
-/* 复位处理函数                                                             */
-/*-------------------------------------------------------------------------*/
   .section  .text.Reset_Handler
   .weak  Reset_Handler
   .type  Reset_Handler, %function
 Reset_Handler:
   ldr   sp, =_estack
 
-  /* 拷贝 .data 段（初值从 Flash 复制到 RAM） */
   movs  r1, #0
   b     LoopCopyDataInit
 
@@ -60,7 +49,6 @@ LoopCopyDataInit:
   cmp   r2, r3
   bcc   CopyDataInit
 
-  /* 清零 .bss 段 */
   ldr   r2, =_sbss
   b     LoopFillZerobss
 
@@ -73,23 +61,16 @@ LoopFillZerobss:
   cmp   r2, r3
   bcc   FillZerobss
 
-  /* 进入主函数 */
   bl    main
   bx    lr
   .size  Reset_Handler, .-Reset_Handler
 
-/*-------------------------------------------------------------------------*/
-/* 默认中断处理（死循环，捕获意外异常）                                    */
-/*-------------------------------------------------------------------------*/
   .section  .text.Default_Handler,"ax",%progbits
 Default_Handler:
 Infinite_Loop:
   b  Infinite_Loop
   .size  Default_Handler, .-Default_Handler
 
-/*-------------------------------------------------------------------------*/
-/* 弱符号别名，把所有未使用的中断指向 Default_Handler                      */
-/*-------------------------------------------------------------------------*/
   .weak  NMI_Handler
   .thumb_set NMI_Handler,Default_Handler
   .weak  HardFault_Handler

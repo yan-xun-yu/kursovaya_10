@@ -1,9 +1,4 @@
 @echo off
-rem ============================================================
-rem  build.bat - build STM32F429ZI red LED blink (bare-metal)
-rem  outputs blink_red_led.hex and blink_red_led.bin
-rem  requires arm-none-eabi-gcc on PATH
-rem ============================================================
 setlocal
 set TARGET=blink_red_led
 set MCU=-mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard

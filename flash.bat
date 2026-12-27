@@ -1,8 +1,4 @@
 @echo off
-rem ============================================================
-rem  flash.bat - flash blink_red_led.bin via OpenOCD + ST-LINK
-rem  board: NUCLEO-F429ZI (STM32F429ZI), built-in ST-LINK/V2-1
-rem ============================================================
 setlocal
 set TARGET=blink_red_led
 
