@@ -1,0 +1,147 @@
+{
+  "format": "mcuviewer-project",
+  "schema_version": 3,
+  "app_version": "1.4.0",
+  "id": "c2f4b2b2-ba19-41d8-9c59-b79a7288719a",
+  "elf": {
+    "path": "blink_red_led.elf"
+  },
+  "viewer": {
+    "viewport_width_ms": 1000000.0,
+    "probe": {
+      "type": "gdbserver",
+      "speed_khz": 500
+    }
+  },
+  "trace": {
+    "channels": [
+      {
+        "name": "CH0"
+      },
+      {
+        "name": "CH1"
+      },
+      {
+        "name": "CH2"
+      },
+      {
+        "name": "CH3"
+      },
+      {
+        "name": "CH4"
+      },
+      {
+        "name": "CH5"
+      },
+      {
+        "name": "CH6"
+      },
+      {
+        "name": "CH7"
+      },
+      {
+        "name": "CH8"
+      },
+      {
+        "name": "CH9"
+      }
+    ]
+  },
+  "variables": [
+    {
+      "name": "g_adc_raw",
+      "address": "0x2000001C",
+      "type": "u32",
+      "color": "#BB7820F6"
+    },
+    {
+      "name": "g_coeff",
+      "type": "u32",
+      "color": "#029BBC01"
+    },
+    {
+      "name": "g_coeff_cand",
+      "address": "0x2000000C",
+      "type": "u32",
+      "color": "#8D231A28"
+    },
+    {
+      "name": "g_heartbeat",
+      "address": "0x20000010",
+      "type": "u32",
+      "color": "#0389E3C3"
+    },
+    {
+      "name": "g_in_level",
+      "address": "0x20000018",
+      "type": "u32",
+      "color": "#CD2AB65D"
+    },
+    {
+      "name": "g_mode",
+      "address": "0x20000020",
+      "type": "u32",
+      "color": "#FDA7C1B7"
+    },
+    {
+      "name": "g_out_level",
+      "address": "0x20000014",
+      "type": "u32",
+      "color": "#858D6FC0"
+    }
+  ],
+  "groups": [
+    {
+      "name": "monitor",
+      "plots": [
+        {
+          "name": "adc",
+          "series": [
+            {
+              "variable": "g_adc_raw"
+            }
+          ]
+        },
+        {
+          "name": "control",
+          "series": [
+            {
+              "variable": "g_coeff"
+            },
+            {
+              "variable": "g_coeff_cand"
+            },
+            {
+              "variable": "g_mode"
+            }
+          ]
+        },
+        {
+          "name": "heartbeat",
+          "series": [
+            {
+              "variable": "g_heartbeat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wave",
+      "plots": [
+        {
+          "name": "wave",
+          "series": [
+            {
+              "variable": "g_in_level"
+            },
+            {
+              "variable": "g_out_level",
+              "visible": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
